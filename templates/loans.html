@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Loan - JosephBank AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #768cba;
+            --primary-dark: #676970;
+            --secondary: #059669;
+            --accent: #ea580c;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --white: #ffffff;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .user-menu {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background-color: #059669;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Form Styles */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .form-section {
+            margin-bottom: 40px;
+        }
+
+        .form-section h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-control.error {
+            border-color: var(--error);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 12px center;
+            background-repeat: no-repeat;
+            background-size: 16px;
+            padding-right: 40px;
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .success-message {
+            color: var(--success);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* Loan Calculator */
+        .loan-calculator {
+            background-color: var(--bg-light);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .calculator-result {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .calculator-result h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .calculator-result p {
+            margin-bottom: 5px;
+        }
+
+        /* Loan Features */
+        .loan-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+        }
+
+        /* Status Messages */
+        .status-message {
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fbbf24;
+        }
+
+        .status-approved {
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #10b981;
+        }
+
+        .status-rejected {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .footer-column p,
+        .footer-column a {
+            color: #9ca3af;
+            text-decoration: none;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .footer-column a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 30px;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+                margin-top: -20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .loan-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-text">JosephBank AI</div>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-links">
+                    <a href="{% url 'home' %}">Home</a>
+                    <a href="{% url 'chamas:dashboard' %}">Chamas</a>
+                    <a href="{% url 'training:dashboard' %}">Training</a>
+                    <a href="#" class="active">Loans</a>
+                    <a href="{% url 'about' %}">About</a>
+                </div>
+                <div class="user-menu">
+                    <a href="{% url 'accounts:login' %}" class="btn btn-outline">Login</a>
+                    <a href="{% url 'accounts:integrated_register' %}" class="btn btn-primary">Register with eKYC</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Apply for a Loan</h1>
+            <p>Get quick access to funds for your business, education, or personal needs with our flexible loan products</p>
+        </div>
+    </section>
+
+    <!-- Loan Features -->
+    <section class="container">
+        <div class="loan-features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Quick Approval</h3>
+                <p>Get loan decisions within 24-48 hours with our streamlined application process</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <h3>Competitive Rates</h3>
+                <p>Enjoy low interest rates starting from 12% per annum with flexible repayment terms</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Secure & Safe</h3>
+                <p>Your personal and financial information is protected with bank-level security</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Digital Process</h3>
+                <p>Complete your application online and manage your loan through our mobile platform</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loan Application Form -->
+    <section class="container">
+        <div class="form-container">
+            <form id="loanApplicationForm" method="post">
+                {% csrf_token %}
+                
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h3><i class="fas fa-user" style="color: var(--primary); margin-right: 10px;"></i>Personal Information</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="first_name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="last_name" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="+254700000000" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="idNumber">National ID Number *</label>
+                            <input type="text" id="idNumber" name="id_number" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="occupation">Occupation *</label>
+                            <input type="text" id="occupation" name="occupation" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loan Details -->
+                <div class="form-section">
+                    <h3><i class="fas fa-money-bill-wave" style="color: var(--secondary); margin-right: 10px;"></i>Loan Details</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="loanAmount">Loan Amount (KSh) *</label>
+                            <input type="number" id="loanAmount" name="loan_amount" class="form-control" min="5000" max="500000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loanPurpose">Loan Purpose *</label>
+                            <select id="loanPurpose" name="loan_purpose" class="form-control form-select" required>
+                                <option value="">Select purpose</option>
+                                <option value="business">Business Expansion</option>
+                                <option value="education">Education</option>
+                                <option value="medical">Medical Expenses</option>
+                                <option value="home">Home Improvement</option>
+                                <option value="agriculture">Agriculture</option>
+                                <option value="emergency">Emergency</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="repaymentPeriod">Repayment Period (Months) *</label>
+                            <select id="repaymentPeriod" name="repayment_period" class="form-control form-select" required>
+                                <option value="">Select period</option>
+                                <option value="3">3 Months</option>
+                                <option value="6">6 Months</option>
+                                <option value="12">12 Months</option>
+                                <option value="18">18 Months</option>
+                                <option value="24">24 Months</option>
+                                <option value="36">36 Months</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="monthlyIncome">Monthly Income (KSh) *</label>
+                            <input type="number" id="monthlyIncome" name="monthly_income" class="form-control" min="10000" required>
+                        </div>
+                    </div>
+
+                    <!-- Loan Calculator -->
+                    <div class="loan-calculator">
+                        <h4><i class="fas fa-calculator" style="color: var(--accent); margin-right: 10px;"></i>Loan Calculator</h4>
+                        <p>See estimated monthly payments based on your loan details:</p>
+                        
+                        <div class="calculator-result" id="calculatorResult" style="display: none;">
+                            <h4>Estimated Monthly Payment</h4>
+                            <p><strong>Loan Amount:</strong> KSh <span id="calcAmount">0</span></p>
+                            <p><strong>Interest Rate:</strong> <span id="calcRate">12%</span> per annum</p>
+                            <p><strong>Repayment Period:</strong> <span id="calcPeriod">0</span> months</p>
+                            <p><strong>Monthly Payment:</strong> KSh <span id="calcPayment" style="font-size: 1.2em; font-weight: bold; color: var(--primary);">0</span></p>
+                            <p><strong>Total Interest:</strong> KSh <span id="calcInterest">0</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div class="form-section">
+                    <h3><i class="fas fa-info-circle" style="color: var(--accent); margin-right: 10px;"></i>Additional Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="employmentType">Employment Type *</label>
+                        <select id="employmentType" name="employment_type" class="form-control form-select" required>
+                            <option value="">Select employment type</option>
+                            <option value="employed">Employed</option>
+                            <option value="self-employed">Self-Employed</option>
+                            <option value="business-owner">Business Owner</option>
+                            <option value="freelancer">Freelancer</option>
+                            <option value="student">Student</option>
+                            <option value="unemployed">Unemployed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="employerName">Employer/Business Name</label>
+                        <input type="text" id="employerName" name="employer_name" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loanDescription">Please describe how you plan to use the loan *</label>
+                        <textarea id="loanDescription" name="loan_description" class="form-control form-textarea" placeholder="Provide details about your loan usage..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="existingLoans">Do you have any existing loans?</label>
+                        <select id="existingLoans" name="existing_loans" class="form-control form-select">
+                            <option value="">Select</option>
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Terms and Conditions -->
+                <div class="form-section">
+                    <div class="form-group">
+                        <label style="display: flex; align-items: flex-start; gap: 10px;">
+                            <input type="checkbox" id="termsAccepted" name="terms_accepted" required style="margin-top: 5px;">
+                            <span>I agree to the <a href="#" style="color: var(--primary);">Terms and Conditions</a> and <a href="#" style="color: var(--primary);">Privacy Policy</a> *</span>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: flex; align-items: flex-start; gap: 10px;">
+                            <input type="checkbox" id="dataConsent" name="data_consent" required style="margin-top: 5px;">
+                            <span>I consent to the processing of my personal data for loan assessment purposes *</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-group" style="text-align: center; margin-top: 40px;">
+                    <button type="submit" class="btn btn-primary" style="padding: 16px 40px; font-size: 1.1rem;">
+                        <i class="fas fa-paper-plane"></i> Submit Loan Application
+                    </button>
+                </div>
+            </form>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="status-message status-pending" style="display: none;">
+                <h3><i class="fas fa-clock"></i> Application Submitted Successfully!</h3>
+                <p>Your loan application has been received and is under review. You will receive a response within 24-48 hours.</p>
+                <p><strong>Application ID:</strong> <span id="applicationId"></span></p>
+                <p>We will contact you via phone or email with the decision.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>JosephBank AI</h3>
+                    <p>Empowering unbanked and women-led MSMEs through AI-powered financial services and Chama management.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <a href="{% url 'home' %}">Home</a>
+                    <a href="{% url 'chamas:dashboard' %}">Chamas</a>
+                    <a href="{% url 'training:dashboard' %}">Training</a>
+                    <a href="#">Loans</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <a href="#">Facebook</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">Instagram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 JosephBank AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Loan Calculator
+        function calculateLoan() {
+            const amount = parseFloat(document.getElementById('loanAmount').value) || 0;
+            const period = parseInt(document.getElementById('repaymentPeriod').value) || 0;
+            const rate = 0.12; // 12% annual interest rate
+            
+            if (amount > 0 && period > 0) {
+                const monthlyRate = rate / 12;
+                const monthlyPayment = (amount * monthlyRate * Math.pow(1 + monthlyRate, period)) / 
+                                    (Math.pow(1 + monthlyRate, period) - 1);
+                const totalInterest = (monthlyPayment * period) - amount;
+                
+                document.getElementById('calcAmount').textContent = amount.toLocaleString();
+                document.getElementById('calcPeriod').textContent = period;
+                document.getElementById('calcPayment').textContent = Math.round(monthlyPayment).toLocaleString();
+                document.getElementById('calcInterest').textContent = Math.round(totalInterest).toLocaleString();
+                document.getElementById('calculatorResult').style.display = 'block';
+            } else {
+                document.getElementById('calculatorResult').style.display = 'none';
+            }
+        }
+
+        // Add event listeners for calculator
+        document.getElementById('loanAmount').addEventListener('input', calculateLoan);
+        document.getElementById('repaymentPeriod').addEventListener('change', calculateLoan);
+
+        // Form submission
+        document.getElementById('loanApplicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Generate a random application ID
+            const applicationId = 'LOAN-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            
+            // Hide form and show success message
+            document.getElementById('loanApplicationForm').style.display = 'none';
+            document.getElementById('applicationId').textContent = applicationId;
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Scroll to success message
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Form validation
+        function validateForm() {
+            const requiredFields = document.querySelectorAll('input[required], select[required], textarea[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('error');
+                    isValid = false;
+                } else {
+                    field.classList.remove('error');
+                }
+            });
+            
+            return isValid;
+        }
+
+        // Add validation on form submit
+        document.getElementById('loanApplicationForm').addEventListener('submit', function(e) {
+            if (!validateForm()) {
+                e.preventDefault();
+                alert('Please fill in all required fields.');
+            }
+        });
+    </script>
+</body>
+</html>

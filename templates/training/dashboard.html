@@ -1,0 +1,550 @@
+{% extends 'base.html' %}
+
+{% block title %}Training Dashboard - JosephBank AI{% endblock %}
+
+{% block extra_css %}
+<style>
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .dashboard-header {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+        }
+
+        .dashboard-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .dashboard-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 16px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .dashboard-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .module-card {
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .module-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-thumbnail {
+            width: 100%;
+            height: 150px;
+            background-color: var(--border);
+            border-radius: 6px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 2rem;
+            overflow: hidden;
+        }
+
+        .module-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .module-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .module-description {
+            color: var(--text-light);
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .module-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .difficulty-beginner {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .difficulty-intermediate {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .difficulty-advanced {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .module-progress {
+            width: 100%;
+            height: 6px;
+            background-color: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--success);
+            transition: width 0.3s;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 6px;
+            background-color: var(--bg-light);
+            margin-bottom: 8px;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .activity-time {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .category-card {
+            background-color: var(--bg-light);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            background-color: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .category-card:hover .category-icon {
+            color: var(--white);
+        }
+
+        .category-name {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .category-count {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .category-card:hover .category-count {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            color: var(--border);
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .dashboard-header {
+                padding: 20px;
+            }
+            
+            .dashboard-title {
+                font-size: 1.5rem;
+            }
+            
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Training Dashboard</h1>
+            <p class="dashboard-subtitle">Enhance your skills with our comprehensive training modules</p>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: rgba(37, 99, 235, 0.1); color: var(--primary);">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="stat-number">{{ stats.total_modules }}</div>
+                <div class="stat-label">Available Modules</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: rgba(16, 185, 129, 0.1); color: var(--success);">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-number">{{ stats.completed_modules }}</div>
+                <div class="stat-label">Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: rgba(245, 158, 11, 0.1); color: var(--warning);">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="stat-number">{{ stats.in_progress_modules }}</div>
+                <div class="stat-label">In Progress</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: rgba(239, 68, 68, 0.1); color: #ef4444;">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <div class="stat-number">{{ stats.certificates_earned }}</div>
+                <div class="stat-label">Certificates</div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Left Column: Modules and Categories -->
+            <div>
+                <!-- Recommended Modules -->
+                <div class="dashboard-card">
+                    <h2 class="card-title">Recommended for You</h2>
+                    {% if recommended_modules %}
+                    <div class="modules-grid">
+                        {% for module in recommended_modules %}
+                        <div class="module-card" onclick="window.location.href='{% url 'training:module_detail' module.id %}'">
+                            <div class="module-thumbnail">
+                                {% if module.thumbnail %}
+                                    <img src="{{ module.thumbnail.url }}" alt="{{ module.title }}">
+                                {% else %}
+                                    <i class="fas fa-video"></i>
+                                {% endif %}
+                            </div>
+                            <h3 class="module-title">{{ module.title }}</h3>
+                            <p class="module-description">{{ module.description|truncatewords:15 }}</p>
+                            <div class="module-meta">
+                                <span><i class="fas fa-clock"></i> {{ module.estimated_duration }} min</span>
+                                <span class="difficulty-badge difficulty-{{ module.difficulty }}">
+                                    {{ module.difficulty|title }}
+                                </span>
+                            </div>
+                            <div class="module-meta">
+                                <span><i class="fas fa-play-circle"></i> {{ module.videos.count }} videos</span>
+                                <span><i class="fas fa-eye"></i> {{ module.total_views }} views</span>
+                            </div>
+                            <div class="btn btn-primary" style="width: 100%; margin-top: 12px;">
+                                <i class="fas fa-play"></i> Start Learning
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="empty-state">
+                        <i class="fas fa-book"></i>
+                        <h3>No Modules Available</h3>
+                        <p>Training modules will appear here once they're published.</p>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Categories -->
+                <div class="dashboard-card">
+                    <h2 class="card-title">Browse by Category</h2>
+                    {% if categories %}
+                    <div class="categories-grid">
+                        {% for category in categories %}
+                        <div class="category-card" onclick="window.location.href='{% url 'training:category_modules' category.id %}'">
+                            <div class="category-icon">
+                                <i class="{{ category.icon|default:'fas fa-folder' }}"></i>
+                            </div>
+                            <div class="category-name">{{ category.name }}</div>
+                            <div class="category-count">{{ category.module_count }} modules</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="empty-state">
+                        <i class="fas fa-folder"></i>
+                        <h3>No Categories Available</h3>
+                        <p>Training categories will appear here once they're created.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Right Column: Quick Actions and Recent Activity -->
+            <div>
+                <!-- Quick Actions -->
+                <div class="dashboard-card">
+                    <h2 class="card-title">Quick Actions</h2>
+                    <div class="quick-actions">
+                        <a href="{% url 'training:search' %}" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Search Training
+                        </a>
+                        <a href="{% url 'training:certificates' %}" class="btn btn-secondary">
+                            <i class="fas fa-certificate"></i> My Certificates
+                        </a>
+                        <a href="{% url 'training:categories' %}" class="btn btn-outline">
+                            <i class="fas fa-list"></i> Browse Categories
+                        </a>
+                        <a href="{% url 'accounts:profile' %}" class="btn btn-outline">
+                            <i class="fas fa-user-edit"></i> Update Profile
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="dashboard-card">
+                    <h2 class="card-title">Recent Activity</h2>
+                    {% if recent_activities %}
+                    {% for activity in recent_activities %}
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            {% if activity.activity_type == 'training_watch' %}
+                                <i class="fas fa-play"></i>
+                            {% elif activity.activity_type == 'training_complete' %}
+                                <i class="fas fa-check"></i>
+                            {% else %}
+                                <i class="fas fa-clock"></i>
+                            {% endif %}
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">{{ activity.description }}</div>
+                            <div class="activity-time">{{ activity.created_at|timesince }} ago</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div class="empty-state">
+                        <i class="fas fa-history"></i>
+                        <h3>No Recent Activity</h3>
+                        <p>Start watching training videos to see your activity here.</p>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- User Progress -->
+                {% if user_progress %}
+                <div class="dashboard-card">
+                    <h2 class="card-title">Your Progress</h2>
+                    {% for progress in user_progress %}
+                    <div class="activity-item">
+                        <div class="activity-icon" style="background-color: {% if progress.status == 'completed' %}var(--success){% elif progress.status == 'in_progress' %}var(--warning){% else %}var(--border){% endif %};">
+                            {% if progress.status == 'completed' %}
+                                <i class="fas fa-check"></i>
+                            {% elif progress.status == 'in_progress' %}
+                                <i class="fas fa-play"></i>
+                            {% else %}
+                                <i class="fas fa-clock"></i>
+                            {% endif %}
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">{{ progress.module.title }}</div>
+                            <div class="activity-time">{{ progress.get_status_display }} - {{ progress.completion_percentage|floatformat:1 }}%</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

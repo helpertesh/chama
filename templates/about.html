@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Chamas - JosephBank AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #768cba;
+            --primary-dark: #676970;
+            --secondary: #059669;
+            --accent: #ea580c;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --white: #ffffff;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .user-menu {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .card p {
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+
+        .card ul {
+            color: var(--text-light);
+            margin-left: 20px;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        /* Features */
+        .feature {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .feature h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .feature p {
+            color: var(--text-light);
+        }
+
+        /* Statistics */
+        .stats {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--secondary) 0%, #047857 100%);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .footer-column p,
+        .footer-column a {
+            color: #9ca3af;
+            text-decoration: none;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .footer-column a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 30px;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section-header h2 {
+                font-size: 28px;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+
+            .stats {
+                padding: 40px 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-text">JosephBank AI</div>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-links">
+                    <a href="{% url 'home' %}">Home</a>
+                    <a href="{% url 'chamas:dashboard' %}">Chamas</a>
+                    <a href="{% url 'training:dashboard' %}">Training</a>
+                    <a href="{% url 'loans' %}">Loans</a>
+                    <a href="#" class="active">About</a>
+                </div>
+                <div class="user-menu">
+                    <a href="{% url 'accounts:login' %}" class="btn btn-outline">Login</a>
+                    <a href="{% url 'accounts:integrated_register' %}" class="btn btn-primary">Register with eKYC</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>About Chamas</h1>
+            <p>Understanding the power of community savings and financial empowerment through traditional African group savings</p>
+        </div>
+    </section>
+
+    <!-- What is a Chama Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>What is a Chama?</h2>
+                <p>A Chama is a traditional African savings group that brings people together to save money, support each other, and achieve financial goals collectively.</p>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-users" style="color: var(--primary); margin-right: 10px;"></i>Traditional Community Savings</h3>
+                <p>A Chama (pronounced "chah-mah") is a Swahili word meaning "group" or "committee." It represents a time-honored tradition of community-based savings and lending that has been practiced across Africa for generations.</p>
+                
+                <h3 style="margin-top: 30px;"><i class="fas fa-handshake" style="color: var(--secondary); margin-right: 10px;"></i>How Chamas Work</h3>
+                <ul>
+                    <li><strong>Regular Contributions:</strong> Members contribute a fixed amount regularly (weekly, monthly)</li>
+                    <li><strong>Rotating Payouts:</strong> Each member receives the total collected amount in rotation</li>
+                    <li><strong>Mutual Support:</strong> Members support each other during financial difficulties</li>
+                    <li><strong>Trust & Accountability:</strong> Built on strong relationships and mutual trust</li>
+                    <li><strong>Financial Discipline:</strong> Encourages regular saving habits</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section" style="background-color: var(--white);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Benefits of Joining a Chama</h2>
+                <p>Discover how Chamas can transform your financial life and build stronger communities</p>
+            </div>
+
+            <div class="grid">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <h3>Forced Savings</h3>
+                    <p>Regular contributions help build disciplined saving habits and create a financial safety net for unexpected expenses.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Access to Capital</h3>
+                    <p>Get access to lump sum amounts for investments, business expansion, or major purchases without traditional bank loans.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3>Community Support</h3>
+                    <p>Build strong relationships with like-minded individuals who share similar financial goals and values.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Financial Education</h3>
+                    <p>Learn about money management, investment strategies, and financial planning through group discussions and training.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Risk Sharing</h3>
+                    <p>Spread financial risks across the group, making it easier to handle unexpected financial challenges.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Goal Achievement</h3>
+                    <p>Accomplish financial goals faster through collective savings and mutual accountability.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="section">
+        <div class="container">
+            <div class="stats">
+                <h2 style="margin-bottom: 40px; color: var(--text-dark);">Chama Impact in Kenya</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">70%</div>
+                        <div class="stat-label">of Kenyans participate in Chamas</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">KSh 300B</div>
+                        <div class="stat-label">Annual Chama savings</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">2M+</div>
+                        <div class="stat-label">Active Chama groups</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">15-20</div>
+                        <div class="stat-label">Average members per Chama</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Types of Chamas Section -->
+    <section class="section" style="background-color: var(--white);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Types of Chamas</h2>
+                <p>Different Chama structures to suit various financial needs and goals</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h3><i class="fas fa-sync-alt" style="color: var(--primary); margin-right: 10px;"></i>Rotating Chama</h3>
+                    <p>The most common type where members contribute regularly and receive the total amount in rotation. Each member gets their turn to receive the full pot.</p>
+                    <ul>
+                        <li>Fixed contribution amounts</li>
+                        <li>Predetermined rotation order</li>
+                        <li>Equal benefits for all members</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-chart-bar" style="color: var(--secondary); margin-right: 10px;"></i>Investment Chama</h3>
+                    <p>Focuses on growing wealth through collective investments in real estate, stocks, or business ventures.</p>
+                    <ul>
+                        <li>Long-term wealth building</li>
+                        <li>Professional investment management</li>
+                        <li>Higher potential returns</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-briefcase" style="color: var(--accent); margin-right: 10px;"></i>Business Chama</h3>
+                    <p>Members pool resources to start or expand businesses, with profits shared according to contribution levels.</p>
+                    <ul>
+                        <li>Entrepreneurship support</li>
+                        <li>Shared business risks</li>
+                        <li>Collective decision making</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How JosephBank AI Helps Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>How JosephBank AI Transforms Chamas</h2>
+                <p>We bring traditional Chama values into the digital age with modern technology and AI-powered insights</p>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-mobile-alt" style="color: var(--primary); margin-right: 10px;"></i>Digital Management</h3>
+                <p>Manage your Chama activities digitally with our user-friendly platform. Track contributions, monitor progress, and communicate with members seamlessly.</p>
+
+                <h3 style="margin-top: 30px;"><i class="fas fa-robot" style="color: var(--secondary); margin-right: 10px;"></i>AI-Powered Insights</h3>
+                <p>Get personalized financial advice and recommendations based on your Chama's performance and individual financial goals.</p>
+
+                <h3 style="margin-top: 30px;"><i class="fas fa-lock" style="color: var(--accent); margin-right: 10px;"></i>Secure & Transparent</h3>
+                <p>All transactions are secure and transparent. Every member can see the Chama's financial status and their individual contributions.</p>
+
+                <h3 style="margin-top: 30px;"><i class="fas fa-graduation-cap" style="color: var(--success); margin-right: 10px;"></i>Financial Education</h3>
+                <p>Access comprehensive training modules on financial literacy, investment strategies, and Chama management best practices.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Start Your Chama Journey?</h2>
+            <p>Join thousands of Kenyans who are building wealth and strengthening their communities through Chamas.</p>
+            <a href="{% url 'accounts:integrated_register' %}" class="btn" style="background-color: var(--white); color: var(--secondary); font-weight: bold; padding: 16px 32px; font-size: 1.1rem;">
+                <i class="fas fa-plus-circle"></i> Start Your Chama Today
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>JosephBank AI</h3>
+                    <p>Empowering unbanked and women-led MSMEs through AI-powered financial services and Chama management.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <a href="{% url 'home' %}">Home</a>
+                    <a href="{% url 'chamas:dashboard' %}">Chamas</a>
+                    <a href="{% url 'training:dashboard' %}">Training</a>
+                    <a href="#">Loans</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <a href="#">Facebook</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">Instagram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 JosephBank AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

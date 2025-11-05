@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Document - eKYC | JosephBank AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #768cba;
+            --primary-dark: #676970;
+            --secondary: #059669;
+            --accent: #ea580c;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --white: #ffffff;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .page-header p {
+            color: var(--text-light);
+            font-size: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-control.error {
+            border-color: var(--error);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .file-upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 40px 20px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--primary);
+            background-color: rgba(118, 140, 186, 0.05);
+        }
+
+        .file-upload-area.dragover {
+            border-color: var(--primary);
+            background-color: rgba(118, 140, 186, 0.1);
+        }
+
+        .file-upload-icon {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .file-upload-text {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .file-upload-hint {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .uploaded-file {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background-color: rgba(16, 185, 129, 0.1);
+            border-radius: 6px;
+            margin-top: 16px;
+        }
+
+        .uploaded-file-icon {
+            color: var(--success);
+            font-size: 20px;
+        }
+
+        .uploaded-file-info {
+            flex: 1;
+        }
+
+        .uploaded-file-name {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .uploaded-file-size {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .document-preview {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 6px;
+            margin-top: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .requirements {
+            background-color: rgba(37, 99, 235, 0.05);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .requirements h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .requirements ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .requirements li {
+            padding: 4px 0;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .requirements li:before {
+            content: "✓";
+            color: var(--success);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 32px;
+        }
+
+        .alert {
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+        }
+
+        .alert-success {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .alert-error {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 16px;
+            }
+
+            .page-header h1 {
+                font-size: 24px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1>Upload Identity Document</h1>
+            <p>Upload a clear photo of your ID document for verification</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="card">
+            <form method="post" enctype="multipart/form-data" id="documentForm">
+                {% csrf_token %}
+                
+                <div class="requirements">
+                    <h3>Document Requirements</h3>
+                    <ul>
+                        <li>Clear, high-quality photo of your document</li>
+                        <li>All text must be readable</li>
+                        <li>Document must be valid and not expired</li>
+                        <li>Supported formats: JPG, PNG, PDF</li>
+                        <li>Maximum file size: 5MB</li>
+                    </ul>
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.document_type.id_for_label }}">Document Type</label>
+                    {{ form.document_type }}
+                    {% if form.document_type.errors %}
+                        <div class="error-message">{{ form.document_type.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.front_image.id_for_label }}">Front Side of Document</label>
+                    <div class="file-upload-area" onclick="document.getElementById('id_front_image').click()">
+                        <div class="file-upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="file-upload-text">Click to upload or drag and drop</div>
+                        <div class="file-upload-hint">JPG, PNG, or PDF (max 5MB)</div>
+                    </div>
+                    {{ form.front_image }}
+                    {% if form.front_image.errors %}
+                        <div class="error-message">{{ form.front_image.errors.0 }}</div>
+                    {% endif %}
+                    <div id="frontImagePreview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.back_image.id_for_label }}">Back Side of Document (Optional)</label>
+                    <div class="file-upload-area" onclick="document.getElementById('id_back_image').click()">
+                        <div class="file-upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="file-upload-text">Click to upload or drag and drop</div>
+                        <div class="file-upload-hint">JPG, PNG, or PDF (max 5MB)</div>
+                    </div>
+                    {{ form.back_image }}
+                    {% if form.back_image.errors %}
+                        <div class="error-message">{{ form.back_image.errors.0 }}</div>
+                    {% endif %}
+                    <div id="backImagePreview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.document_number.id_for_label }}">Document Number (Optional)</label>
+                    {{ form.document_number }}
+                    {% if form.document_number.errors %}
+                        <div class="error-message">{{ form.document_number.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.expiry_date.id_for_label }}">Expiry Date (Optional)</label>
+                    {{ form.expiry_date }}
+                    {% if form.expiry_date.errors %}
+                        <div class="error-message">{{ form.expiry_date.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.issue_date.id_for_label }}">Issue Date (Optional)</label>
+                    {{ form.issue_date }}
+                    {% if form.issue_date.errors %}
+                        <div class="error-message">{{ form.issue_date.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-actions">
+                    <a href="{% url 'accounts:kyc_dashboard' %}" class="btn btn-outline">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Upload Document</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // File upload preview functionality
+        function setupFilePreview(inputId, previewId) {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+            
+            input.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        preview.innerHTML = `
+                            <div class="uploaded-file">
+                                <div class="uploaded-file-icon">
+                                    <i class="fas fa-file-image"></i>
+                                </div>
+                                <div class="uploaded-file-info">
+                                    <div class="uploaded-file-name">${file.name}</div>
+                                    <div class="uploaded-file-size">${(file.size / 1024 / 1024).toFixed(2)} MB</div>
+                                </div>
+                            </div>
+                            <img src="${e.target.result}" class="document-preview" alt="Document preview">
+                        `;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // Setup previews for both file inputs
+        setupFilePreview('id_front_image', 'frontImagePreview');
+        setupFilePreview('id_back_image', 'backImagePreview');
+
+        // Drag and drop functionality
+        function setupDragAndDrop(areaSelector, inputId) {
+            const area = document.querySelector(areaSelector);
+            const input = document.getElementById(inputId);
+            
+            area.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                area.classList.add('dragover');
+            });
+            
+            area.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                area.classList.remove('dragover');
+            });
+            
+            area.addEventListener('drop', function(e) {
+                e.preventDefault();
+                area.classList.remove('dragover');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    input.files = files;
+                    input.dispatchEvent(new Event('change'));
+                }
+            });
+        }
+
+        setupDragAndDrop('.file-upload-area', 'id_front_image');
+        setupDragAndDrop('.file-upload-area', 'id_back_image');
+    </script>
+</body>
+</html>

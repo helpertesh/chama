@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ chama.name }} - JosephBank AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #768cba;
+            --primary-dark: #676970;
+            --secondary: #059669;
+            --white: #ffffff;
+            --bg-light: #f9fafb;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .page-header {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .chama-status {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 12px;
+        }
+
+        .status-active {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .section {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .chama-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background-color: var(--bg-light);
+            border-radius: 6px;
+        }
+
+        .info-item i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            width: 24px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .info-value {
+            color: var(--text-light);
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .member-card {
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            transition: all 0.3s;
+        }
+
+        .member-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .member-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .member-name {
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .member-email {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .member-role {
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .role-treasurer {
+            background-color: rgba(118, 140, 186, 0.1);
+            color: var(--primary);
+        }
+
+        .role-member {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .member-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .contributions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+
+        .contributions-table th,
+        .contributions-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .contributions-table th {
+            background-color: var(--bg-light);
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .contributions-table td {
+            color: var(--text-light);
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-confirmed {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .status-pending {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .status-late {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-danger {
+            background-color: var(--error);
+            color: var(--white);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb {
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            color: var(--border);
+        }
+
+        .empty-state h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .page-header {
+                padding: 20px;
+            }
+            
+            .page-title {
+                font-size: 1.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .chama-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .members-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="{% url 'chamas:dashboard' %}">Chamas</a> / {{ chama.name }}
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">{{ chama.name }}</h1>
+            <p class="page-subtitle">{{ chama.description }}</p>
+            <span class="chama-status status-active">{{ chama.status|title }}</span>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-number">{{ stats.total_members }}</div>
+                <div class="stat-label">Total Members</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="stat-number">KSh {{ stats.total_contributions|floatformat:0 }}</div>
+                <div class="stat-label">Total Contributions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="stat-number">KSh {{ stats.current_balance|floatformat:0 }}</div>
+                <div class="stat-label">Current Balance</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <div class="stat-number">{{ stats.active_loans_count }}</div>
+                <div class="stat-label">Active Loans</div>
+            </div>
+        </div>
+
+        <!-- Join Call-to-Action for Non-Members -->
+        {% if not is_member and not is_treasurer %}
+        <div class="section" style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; text-align: center;">
+            <h2 style="color: white; margin-bottom: 16px;">
+                <i class="fas fa-hand-holding-heart"></i>
+                Join This Chama Today!
+            </h2>
+            <p style="font-size: 1.1rem; margin-bottom: 24px; opacity: 0.9;">
+                Become part of a supportive community working towards financial goals together.
+            </p>
+            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                <a href="{% url 'chamas:join_chama' chama.id %}" class="btn" style="background-color: white; color: var(--primary); font-weight: bold; padding: 16px 32px; font-size: 1.1rem;">
+                    <i class="fas fa-plus-circle"></i> Join This Chama
+                </a>
+                <a href="{% url 'chamas:available_chamas' %}" class="btn" style="background-color: transparent; color: white; border: 2px solid white; padding: 16px 32px; font-size: 1.1rem;">
+                    <i class="fas fa-search"></i> Browse Other Chamas
+                </a>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Chama Information -->
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-info-circle"></i>
+                Chama Information
+            </h2>
+            
+            <div class="chama-info">
+                <div class="info-item">
+                    <i class="fas fa-calendar"></i>
+                    <div>
+                        <div class="info-label">Meeting Frequency</div>
+                        <div class="info-value">{{ chama.meeting_frequency|title }}</div>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <div class="info-label">Meeting Time</div>
+                        <div class="info-value">{{ chama.meeting_time }} on {{ chama.meeting_day|title }}</div>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <div class="info-label">Location</div>
+                        <div class="info-value">{{ chama.meeting_location }}</div>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <div>
+                        <div class="info-label">Monthly Contribution</div>
+                        <div class="info-value">KSh {{ chama.contribution_amount }}</div>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-user-tie"></i>
+                    <div>
+                        <div class="info-label">Treasurer</div>
+                        <div class="info-value">{{ chama.treasurer.full_name }}</div>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-calendar-plus"></i>
+                    <div>
+                        <div class="info-label">Created</div>
+                        <div class="info-value">{{ chama.created_at|date:"M d, Y" }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Members -->
+        {% if is_member or is_treasurer %}
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-users"></i>
+                Members ({{ memberships.count }})
+            </h2>
+            
+            {% if memberships %}
+            <div class="members-grid">
+                {% for membership in memberships %}
+                <div class="member-card">
+                    <div class="member-header">
+                        <div>
+                            <div class="member-name">{{ membership.member.full_name }}</div>
+                            <div class="member-email">{{ membership.member.email }}</div>
+                        </div>
+                        <span class="member-role {% if membership.member == chama.treasurer %}role-treasurer{% else %}role-member{% endif %}">
+                            {% if membership.member == chama.treasurer %}Treasurer{% else %}Member{% endif %}
+                        </span>
+                    </div>
+                    
+                    <div class="member-stats">
+                        <div>
+                            <strong>Contributions:</strong> KSh {{ membership.total_contributions }}
+                        </div>
+                        <div>
+                            <strong>Joined:</strong> {{ membership.joined_at|date:"M d, Y" }}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-users"></i>
+                <h3>No Members Yet</h3>
+                <p>This Chama doesn't have any members yet.</p>
+            </div>
+            {% endif %}
+        </div>
+        {% else %}
+        <!-- For non-members, show limited member info -->
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-users"></i>
+                Members ({{ chama.member_count }}/{{ chama.max_members }})
+            </h2>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <strong>Join to see member details:</strong> Become a member to view detailed member information and contribution history.
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Recent Contributions -->
+        {% if is_member or is_treasurer %}
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-receipt"></i>
+                Recent Contributions
+            </h2>
+            
+            {% if recent_contributions %}
+            <table class="contributions-table">
+                <thead>
+                    <tr>
+                        <th>Member</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Method</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for contribution in recent_contributions %}
+                    <tr>
+                        <td>{{ contribution.member.full_name }}</td>
+                        <td>KSh {{ contribution.amount }}</td>
+                        <td>{{ contribution.contribution_date|date:"M d, Y" }}</td>
+                        <td>
+                            <span class="status-badge status-{{ contribution.status }}">
+                                {{ contribution.status|title }}
+                            </span>
+                        </td>
+                        <td>{{ contribution.payment_method|title }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-receipt"></i>
+                <h3>No Contributions Yet</h3>
+                <p>No contributions have been recorded for this Chama.</p>
+            </div>
+            {% endif %}
+        </div>
+        {% else %}
+        <!-- For non-members, show limited contribution info -->
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-receipt"></i>
+                Financial Overview
+            </h2>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <strong>Join to see contribution details:</strong> Become a member to view detailed contribution history and financial records.
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Actions -->
+        <div class="btn-group">
+            {% if is_treasurer %}
+            <a href="{% url 'chamas:manage_members' chama.id %}" class="btn btn-primary">
+                <i class="fas fa-users-cog"></i> Manage Members
+            </a>
+            <a href="{% url 'chamas:invite_member' chama.id %}" class="btn btn-secondary">
+                <i class="fas fa-user-plus"></i> Invite Member
+            </a>
+            <a href="{% url 'chamas:chama_settings' chama.id %}" class="btn btn-outline">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+            {% elif not is_member %}
+            <a href="{% url 'chamas:join_chama' chama.id %}" class="btn btn-primary" style="background-color: #059669; font-size: 1.1rem; padding: 16px 32px;">
+                <i class="fas fa-plus-circle"></i> Join This Chama
+            </a>
+            {% endif %}
+            <a href="{% url 'chamas:dashboard' %}" class="btn btn-outline">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+</body>
+</html>

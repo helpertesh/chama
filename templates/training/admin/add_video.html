@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Video - JosephBank AI Training</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #768cba;
+            --primary-dark: #676970;
+            --secondary: #059669;
+            --white: #ffffff;
+            --bg-light: #f9fafb;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .form-header {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .form-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-control.error {
+            border-color: var(--error);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-help {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .form-error {
+            font-size: 0.9rem;
+            color: var(--error);
+            margin-top: 4px;
+        }
+
+        .file-upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--primary);
+            background-color: rgba(118, 140, 186, 0.05);
+        }
+
+        .file-upload-area.dragover {
+            border-color: var(--primary);
+            background-color: rgba(118, 140, 186, 0.1);
+        }
+
+        .file-upload-icon {
+            font-size: 3rem;
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+
+        .file-upload-text {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .file-upload-hint {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            justify-content: flex-end;
+            margin-top: 32px;
+        }
+
+        .video-preview {
+            margin-top: 16px;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .video-preview video {
+            width: 100%;
+            max-height: 300px;
+        }
+
+        .thumbnail-preview {
+            margin-top: 16px;
+            border-radius: 8px;
+            overflow: hidden;
+            max-width: 200px;
+        }
+
+        .thumbnail-preview img {
+            width: 100%;
+            height: auto;
+        }
+
+        .module-info {
+            background-color: var(--bg-light);
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .module-info-title {
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .module-info-text {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .form-header {
+                padding: 20px;
+            }
+            
+            .form-card {
+                padding: 20px;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Form Header -->
+        <div class="form-header">
+            <h1 class="form-title">Add Video to Module</h1>
+            <p class="form-subtitle">Upload a new training video for "{{ module.title }}"</p>
+        </div>
+
+        <!-- Module Info -->
+        <div class="module-info">
+            <div class="module-info-title">Module Information</div>
+            <div class="module-info-text">
+                <strong>{{ module.title }}</strong><br>
+                Category: {{ module.category.name }} | 
+                Difficulty: {{ module.difficulty|title }} | 
+                Duration: {{ module.estimated_duration }} minutes
+            </div>
+        </div>
+
+        <!-- Form -->
+        <div class="form-card">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <!-- Video Title -->
+                <div class="form-group">
+                    <label for="id_title" class="form-label">Video Title *</label>
+                    <input type="text" name="title" id="id_title" class="form-control" 
+                           value="{{ form.title.value|default:'' }}" 
+                           placeholder="Enter video title" required>
+                    {% if form.title.errors %}
+                        <div class="form-error">{{ form.title.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Video Description -->
+                <div class="form-group">
+                    <label for="id_description" class="form-label">Description</label>
+                    <textarea name="description" id="id_description" class="form-control form-textarea" 
+                              placeholder="Enter video description">{{ form.description.value|default:'' }}</textarea>
+                    {% if form.description.errors %}
+                        <div class="form-error">{{ form.description.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Video Order -->
+                <div class="form-group">
+                    <label for="id_order" class="form-label">Order in Module *</label>
+                    <input type="number" name="order" id="id_order" class="form-control" 
+                           value="{{ form.order.value|default:module.videos.count|add:1 }}" 
+                           min="1" required>
+                    <div class="form-help">Position of this video in the module sequence</div>
+                    {% if form.order.errors %}
+                        <div class="form-error">{{ form.order.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Video File Upload -->
+                <div class="form-group">
+                    <label class="form-label">Video File *</label>
+                    <div class="file-upload-area" onclick="document.getElementById('id_video_file').click()">
+                        <div class="file-upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="file-upload-text">Click to upload video file</div>
+                        <div class="file-upload-hint">MP4, AVI, MOV, WMV, WebM (Max 500MB)</div>
+                    </div>
+                    <input type="file" name="video_file" id="id_video_file" class="form-control" 
+                           accept="video/*" style="display: none;" required>
+                    {% if form.video_file.errors %}
+                        <div class="form-error">{{ form.video_file.errors.0 }}</div>
+                    {% endif %}
+                    <div id="video-preview" class="video-preview" style="display: none;"></div>
+                </div>
+
+                <!-- Video Duration -->
+                <div class="form-group">
+                    <label for="id_duration" class="form-label">Duration (seconds) *</label>
+                    <input type="number" name="duration" id="id_duration" class="form-control" 
+                           value="{{ form.duration.value|default:'' }}" 
+                           min="1" placeholder="Enter duration in seconds" required>
+                    <div class="form-help">Duration of the video in seconds</div>
+                    {% if form.duration.errors %}
+                        <div class="form-error">{{ form.duration.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Thumbnail Upload -->
+                <div class="form-group">
+                    <label class="form-label">Thumbnail Image</label>
+                    <div class="file-upload-area" onclick="document.getElementById('id_thumbnail').click()">
+                        <div class="file-upload-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="file-upload-text">Click to upload thumbnail</div>
+                        <div class="file-upload-hint">JPG, PNG (Optional)</div>
+                    </div>
+                    <input type="file" name="thumbnail" id="id_thumbnail" class="form-control" 
+                           accept="image/*" style="display: none;">
+                    {% if form.thumbnail.errors %}
+                        <div class="form-error">{{ form.thumbnail.errors.0 }}</div>
+                    {% endif %}
+                    <div id="thumbnail-preview" class="thumbnail-preview" style="display: none;"></div>
+                </div>
+
+                <!-- Transcript -->
+                <div class="form-group">
+                    <label for="id_transcript" class="form-label">Transcript</label>
+                    <textarea name="transcript" id="id_transcript" class="form-control form-textarea" 
+                              placeholder="Enter video transcript">{{ form.transcript.value|default:'' }}</textarea>
+                    <div class="form-help">Optional transcript of the video content</div>
+                    {% if form.transcript.errors %}
+                        <div class="form-error">{{ form.transcript.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Notes -->
+                <div class="form-group">
+                    <label for="id_notes" class="form-label">Additional Notes</label>
+                    <textarea name="notes" id="id_notes" class="form-control form-textarea" 
+                              placeholder="Enter additional notes">{{ form.notes.value|default:'' }}</textarea>
+                    <div class="form-help">Optional notes for instructors or learners</div>
+                    {% if form.notes.errors %}
+                        <div class="form-error">{{ form.notes.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Form Actions -->
+                <div class="btn-group">
+                    <a href="{% url 'training:admin_module_detail' module.id %}" class="btn btn-outline">
+                        <i class="fas fa-arrow-left"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Video
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // File upload handling
+        const videoFileInput = document.getElementById('id_video_file');
+        const thumbnailInput = document.getElementById('id_thumbnail');
+        const videoPreview = document.getElementById('video-preview');
+        const thumbnailPreview = document.getElementById('thumbnail-preview');
+
+        // Video file upload
+        videoFileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const video = document.createElement('video');
+                video.src = URL.createObjectURL(file);
+                video.controls = true;
+                videoPreview.innerHTML = '';
+                videoPreview.appendChild(video);
+                videoPreview.style.display = 'block';
+
+                // Auto-fill duration if not set
+                video.addEventListener('loadedmetadata', function() {
+                    const durationInput = document.getElementById('id_duration');
+                    if (!durationInput.value) {
+                        durationInput.value = Math.floor(video.duration);
+                    }
+                });
+            }
+        });
+
+        // Thumbnail upload
+        thumbnailInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(file);
+                thumbnailPreview.innerHTML = '';
+                thumbnailPreview.appendChild(img);
+                thumbnailPreview.style.display = 'block';
+            }
+        });
+
+        // Drag and drop functionality
+        const uploadAreas = document.querySelectorAll('.file-upload-area');
+        
+        uploadAreas.forEach(area => {
+            area.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('dragover');
+            });
+
+            area.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+            });
+
+            area.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    const file = files[0];
+                    const input = this.parentElement.querySelector('input[type="file"]');
+                    if (input) {
+                        input.files = files;
+                        input.dispatchEvent(new Event('change'));
+                    }
+                }
+            });
+        });
+
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const videoFile = document.getElementById('id_video_file').files[0];
+            const title = document.getElementById('id_title').value.trim();
+            const order = document.getElementById('id_order').value;
+            const duration = document.getElementById('id_duration').value;
+
+            if (!videoFile) {
+                e.preventDefault();
+                alert('Please select a video file.');
+                return;
+            }
+
+            if (!title) {
+                e.preventDefault();
+                alert('Please enter a video title.');
+                return;
+            }
+
+            if (!order || order < 1) {
+                e.preventDefault();
+                alert('Please enter a valid order number.');
+                return;
+            }
+
+            if (!duration || duration < 1) {
+                e.preventDefault();
+                alert('Please enter a valid duration.');
+                return;
+            }
+
+            // Check file size (500MB limit)
+            if (videoFile.size > 500 * 1024 * 1024) {
+                e.preventDefault();
+                alert('Video file size cannot exceed 500MB.');
+                return;
+            }
+        });
+    </script>
+</body>
+</html>
+

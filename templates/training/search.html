@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Search - JosephBank AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #768cba;
+            --primary-dark: #676970;
+            --secondary: #059669;
+            --white: #ffffff;
+            --bg-light: #f9fafb;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr auto auto auto;
+            gap: 16px;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .result-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .result-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .result-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .result-description {
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .result-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .difficulty-beginner {
+            background-color: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .difficulty-intermediate {
+            background-color: #fff3e0;
+            color: #f57c00;
+        }
+
+        .difficulty-advanced {
+            background-color: #fce4ec;
+            color: #c2185b;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            color: var(--border);
+        }
+
+        @media (max-width: 768px) {
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 style="margin: 0; color: var(--text-dark);">Training Search</h1>
+                    <p style="margin: 8px 0 0 0; color: var(--text-light);">Find training modules and videos</p>
+                </div>
+                <a href="{% url 'training:dashboard' %}" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+
+        <!-- Search Form -->
+        <div class="card">
+            <form method="get" class="search-form">
+                <div class="form-group">
+                    <label for="id_query">Search Query</label>
+                    <input type="text" name="query" id="id_query" value="{{ query }}" placeholder="Search for modules or videos...">
+                </div>
+                <div class="form-group">
+                    <label for="id_category">Category</label>
+                    <select name="category" id="id_category">
+                        <option value="">All Categories</option>
+                        {% for category in form.category.field.queryset %}
+                            <option value="{{ category.id }}" {% if form.category.value == category.id %}selected{% endif %}>
+                                {{ category.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="id_difficulty">Difficulty</label>
+                    <select name="difficulty" id="id_difficulty">
+                        <option value="">All Levels</option>
+                        <option value="beginner" {% if form.difficulty.value == 'beginner' %}selected{% endif %}>Beginner</option>
+                        <option value="intermediate" {% if form.difficulty.value == 'intermediate' %}selected{% endif %}>Intermediate</option>
+                        <option value="advanced" {% if form.difficulty.value == 'advanced' %}selected{% endif %}>Advanced</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="id_search_type">Search Type</label>
+                    <select name="search_type" id="id_search_type">
+                        <option value="all" {% if form.search_type.value == 'all' %}selected{% endif %}>All</option>
+                        <option value="modules" {% if form.search_type.value == 'modules' %}selected{% endif %}>Modules Only</option>
+                        <option value="videos" {% if form.search_type.value == 'videos' %}selected{% endif %}>Videos Only</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </form>
+        </div>
+
+        <!-- Search Results -->
+        {% if results %}
+        <div class="card">
+            <h2 style="margin-bottom: 20px;">Search Results ({{ results|length }} found)</h2>
+            <div class="results-grid">
+                {% for result in results %}
+                <div class="result-card">
+                    <div class="result-title">{{ result.title }}</div>
+                    <div class="result-description">{{ result.description|truncatewords:20 }}</div>
+                    <div class="result-meta">
+                        <span><i class="fas fa-tag"></i> {{ result.category.name }}</span>
+                        <span class="difficulty-badge difficulty-{{ result.difficulty }}">
+                            {{ result.difficulty|title }}
+                        </span>
+                    </div>
+                    {% if result.video_count %}
+                    <div class="result-meta">
+                        <span><i class="fas fa-play-circle"></i> {{ result.video_count }} videos</span>
+                        <span><i class="fas fa-clock"></i> {{ result.estimated_duration }} min</span>
+                    </div>
+                    {% endif %}
+                    <div style="margin-top: 16px;">
+                        {% if result.module %}
+                        <a href="{% url 'training:module_detail' result.module.id %}" class="btn btn-primary">
+                            <i class="fas fa-play"></i> View Module
+                        </a>
+                        {% else %}
+                        <a href="{% url 'training:video_player' result.id %}" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Watch Video
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% elif query %}
+        <div class="card">
+            <div class="empty-state">
+                <i class="fas fa-search"></i>
+                <h3>No Results Found</h3>
+                <p>No training content found for "{{ query }}". Try different keywords or filters.</p>
+            </div>
+        </div>
+        {% else %}
+        <div class="card">
+            <div class="empty-state">
+                <i class="fas fa-search"></i>
+                <h3>Search Training Content</h3>
+                <p>Use the search form above to find training modules and videos.</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
